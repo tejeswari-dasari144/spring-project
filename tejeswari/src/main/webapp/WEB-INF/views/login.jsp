@@ -7,19 +7,23 @@
 <title>Login Page</title>
 </head>
 <body>
-<h2>Login</h2>
+<h2>Login</h2>	
 <form action = "login" method = "post">
 <div>
             <label for="username">Username:</label>
             <input type="text" id="username" name="username" required>
-        </div>
+        </div>/................
         <div>
             <label for="password">Password:</label>
             <input type="password" id="password" name="password" required>
         </div>
+         <div>
+            <label for="email">email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
         <div>
             <button type="submit">Login</button>
-        </div>
+        </div>											
 
 </form>
 </body>

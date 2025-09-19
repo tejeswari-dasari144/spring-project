@@ -8,14 +8,14 @@
 </head>
 <body>
 <h2>Registration</h2>
-    <form action="register" method="post">
+    <form action="registration" method="post">
         Username: <input type="text" name="username" required /><br/>
         Password: <input type="password" name="password" required /><br/>
-        <input type="submit" value="Register" />
+        email:<input type="text" name="email" required /><br/>
+        <input type="submit" value="registration"/>
     </form>
     <br/>
-    <a href="login">Already have an account? Login here.</a>
-    <br/>
-    <span style="color:red;">${error}</span>
+    <a href="login">Login here.</a>
+    
 </body>
 </html>

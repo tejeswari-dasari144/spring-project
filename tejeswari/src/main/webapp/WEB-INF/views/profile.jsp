@@ -3,19 +3,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Profile</title>
+<meta charset="UTF-8">
+<title>Insert title here</title>
 </head>
 <body>
-    <h2>Profile, ${user.username}!</h2>
-    <h3>All Registered Users:</h3>
-    <ul>
-        <c:forEach items="${users}" var="u">
-            <li>${u.username}</li>
-        </c:forEach>
-    </ul>
-    <br/>
-    <form action="login" method="get">
-        <input type="submit" value="Logout" />
-    </form>
+
+<h1>hello profile</h1>
 </body>
 </html>

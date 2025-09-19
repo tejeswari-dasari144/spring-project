@@ -9,9 +9,8 @@
                                http://www.springframework.org/schema/mvc
                                http://www.springframework.org/schema/mvc/spring-mvc.xsd">
 
-    <context:component-scan base-package="in.sp" />
-    <mvc:annotation-driven />
-
+    <context:component-scan base-package="in.sp.backend" />
+  
     <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
         <property name="prefix" value="/WEB-INF/views/" />
         <property name="suffix" value=".jsp" />

@@ -1,77 +1,62 @@
 package in.sp.backend;
 
-import in.sp.entity.Userino;
-import in.sp.loginentity.Userlogin;
-import jakarta.servlet.http.HttpSession;
-import org.springframework.beans.factory.annotation.Autowired;
+
+import com.example.dao.Userdao;
+import com.example.dao.DAOImpl;
+import com.example.dto.UserDTO;
+
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-
-@org.springframework.stereotype.Controller
+@Controller
 public class Mycon {
+    
+    private Userdao userdao = new DAOImpl();
 
-    @Autowired
-    private Userlogin userService;
-
-    @GetMapping("/")
-    public String home() {
-        return "redirect:/login";
+    @GetMapping("/registration")
+    public String showSignupForm() {
+        return "registration"; 
     }
 
-    @GetMapping("/register")
-    public String showRegistrationForm() {
-        return "registration";
-    }
-
-    @PostMapping("/register")
-    public String register(@RequestParam String name,
-                           @RequestParam String email,
-                           @RequestParam String password,
+    @PostMapping("/registration")
+    public String register(@RequestParam("username") String name,
+                           @RequestParam("email") String email,
+                           @RequestParam("password") String password,
                            Model model) {
+        UserDTO user = new UserDTO();
+        user.setName(name);
+        user.setEmail(email);
+        user.setPassword(password);
 
-        if (userService.findByEmail(email) != null) {
-            model.addAttribute("error", "Email already registered!");
+        boolean success = userdao.registerUser(user);
+
+        if (success) {
+            model.addAttribute("msg", "Registration successful!");
+            return "login";
+        } else {
+            model.addAttribute("msg", "Registration failed!");
             return "registration";
         }
-
-        userService.addUser(new Userino(name, email, password));
-        model.addAttribute("message", "Registration successful! Please login.");
-        return "login";
     }
 
     @GetMapping("/login")
     public String showLoginForm() {
-        return "login";
+        return "login"; 
     }
 
     @PostMapping("/login")
-    public String login(@RequestParam String email,
-                        @RequestParam String password,
-                        HttpSession session,
+    public String login(@RequestParam("email") String email,
+                        @RequestParam("password") String password,
                         Model model) {
+        UserDTO user = userdao.loginUser(email, password);
 
-        Userino user = userService.findByEmail(email);
-
-        if (user == null || !user.getPassword().equals(password)) {
-            model.addAttribute("error", "Invalid email or password!");
+        if (user != null) {
+            model.addAttribute("name", user.getName());
+            return "sucess"; 
+        } else {
+            model.addAttribute("msg", "Invalid email or password!");
             return "login";
         }
-
-        session.setAttribute("loggedInUser", user);
-        return "redirect:/profile";
-    }
-
-    @GetMapping("/profile")
-    public String profile(HttpSession session, Model model) {
-        Userino loggedInUser = (Userino) session.getAttribute("loggedInUser");
-
-        if (loggedInUser == null) {
-            return "redirect:/login";
-        }
-
-        model.addAttribute("user", loggedInUser);
-        model.addAttribute("users", userService.getAllUsers());
-        return "welcome";
     }
 }
